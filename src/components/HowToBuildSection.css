@@ -1,0 +1,247 @@
+/* =========================================
+   BLACK ACCORDION SECTION
+   WHITE SEA LABS
+========================================= */
+
+.bottom-accordion-section {
+  width: 100%;
+  position: relative;
+  background: #000;
+  color: #fff;
+  padding: 0 clamp(22px, 3vw, 48px) 100px;
+  overflow: hidden;
+}
+
+.bottom-accordion-container {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* ACCORDION ITEM */
+
+.bottom-accordion-item {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* CLICKABLE HEADING */
+
+.bottom-accordion-trigger {
+  width: 100%;
+  min-height: 130px;
+  padding: 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  background: transparent;
+  border: none;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: clamp(28px, 3vw, 43px);
+  font-weight: 400;
+  letter-spacing: -1.8px;
+
+  transition: color 0.3s ease;
+}
+
+.bottom-accordion-trigger:hover {
+  color: #c9c9c9;
+}
+
+/* PLUS AND MINUS ICON */
+
+.bottom-accordion-icon {
+  flex-shrink: 0;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0;
+
+  transition: transform 0.3s ease;
+}
+
+.bottom-accordion-item.is-open .bottom-accordion-icon {
+  transform: rotate(180deg);
+}
+
+/* EXPANDED CONTENT */
+
+.bottom-accordion-content {
+  padding: 0 0 48px;
+  animation: accordionReveal 0.35s ease both;
+}
+
+.bottom-accordion-content[hidden] {
+  display: none;
+}
+
+@keyframes accordionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.accordion-inner-content {
+  max-width: 1050px;
+  padding: 5px 0 15px;
+}
+
+.accordion-intro {
+  max-width: 720px;
+  margin-bottom: 32px;
+  color: #aaa;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* HOW TO BUILD STEPS */
+
+.accordion-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 50px;
+}
+
+.accordion-step {
+  display: flex;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.accordion-step-number {
+  color: #999;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.accordion-step h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.accordion-step p {
+  margin: 0;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* FAQ CONTENT */
+
+.accordion-faq-list {
+  max-width: 900px;
+}
+
+.accordion-faq-item {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.accordion-faq-item h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.accordion-faq-item p {
+  margin: 0;
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* SUPPORT LINKS */
+
+.accordion-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.accordion-support-actions a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  transition: opacity 0.3s ease;
+}
+
+.accordion-support-actions a:hover {
+  opacity: 0.65;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .bottom-accordion-trigger {
+    min-height: 110px;
+    font-size: 34px;
+  }
+
+  .accordion-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .bottom-accordion-section {
+    padding: 0 20px 65px;
+  }
+
+  .bottom-accordion-trigger {
+    min-height: 95px;
+    padding: 24px 0;
+    font-size: 25px;
+    letter-spacing: -1px;
+    gap: 12px;
+  }
+
+  .bottom-accordion-icon {
+    font-size: 25px;
+  }
+
+  .bottom-accordion-content {
+    padding-bottom: 30px;
+  }
+
+  .accordion-intro {
+    font-size: 14px;
+  }
+
+  .accordion-step h3,
+  .accordion-faq-item h3 {
+    font-size: 17px;
+  }
+
+  .accordion-step p,
+  .accordion-faq-item p {
+    font-size: 13px;
+  }
+
+  .accordion-support-actions {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+}

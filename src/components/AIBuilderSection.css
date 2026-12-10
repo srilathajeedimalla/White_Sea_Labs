@@ -1,0 +1,254 @@
+/* =========================================
+   SQUARESPACE STYLE DOMAIN SEARCH SECTION
+========================================= */
+
+.ai-section.domain-hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 560px;
+  overflow: hidden;
+
+  /* Beige to charcoal to black gradient */
+  background: linear-gradient(180deg,
+
+
+      #000000 100%);
+
+  color: #ffffff;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: 45px 24px 100px;
+}
+
+/* Main Container */
+
+.domain-hero-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Heading */
+
+.domain-hero-header {
+  max-width: 700px;
+  margin: 0 auto 62px;
+}
+
+.domain-hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Search Wrapper */
+
+.domain-hero-search-wrapper {
+  width: 100%;
+  max-width: 756px;
+  margin: 0 auto;
+}
+
+/* Search Bar */
+
+.domain-hero-search {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 68px;
+
+  background: #303030;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+
+  padding: 0 20px 0 26px;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.domain-hero-search:focus-within {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: #363636;
+}
+
+/* Search Icon */
+
+.domain-search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.domain-search-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+/* Input */
+
+.domain-hero-input {
+  flex: 1;
+  min-width: 0;
+  height: 66px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  padding: 0 20px;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.domain-hero-input::placeholder {
+  color: #777777;
+  opacity: 1;
+}
+
+/* Arrow Button */
+
+.domain-hero-submit {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  transition: transform 0.25s ease;
+}
+
+.domain-hero-submit:hover {
+  transform: translateX(5px);
+}
+
+.domain-hero-submit svg {
+  width: 25px;
+  height: 25px;
+}
+
+/* Transfer Domain Text */
+
+.domain-transfer-text {
+  margin-top: 38px;
+
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.domain-transfer-text a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  transition: opacity 0.25s ease;
+}
+
+.domain-transfer-text a:hover {
+  opacity: 0.7;
+}
+
+/* Search Result */
+
+.domain-hero-result {
+  margin: 20px auto 0;
+  color: #ffffff;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .ai-section.domain-hero-section {
+    min-height: 650px;
+    padding: 190px 22px 120px;
+  }
+
+  .domain-hero-header {
+    margin-bottom: 48px;
+  }
+
+  .domain-hero-title {
+    font-size: clamp(2.1rem, 6vw, 3rem);
+  }
+
+  .domain-hero-search {
+    min-height: 62px;
+    padding: 0 14px 0 18px;
+  }
+
+  .domain-hero-input {
+    height: 60px;
+    font-size: 0.9rem;
+    padding: 0 12px;
+  }
+
+  .domain-transfer-text {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-section.domain-hero-section {
+    min-height: 580px;
+    padding: 160px 18px 100px;
+  }
+
+  .domain-hero-title {
+    font-size: 2.1rem;
+    line-height: 1.15;
+  }
+
+  .domain-hero-header {
+    margin-bottom: 38px;
+  }
+
+  .domain-hero-search {
+    min-height: 58px;
+    padding: 0 10px 0 14px;
+  }
+
+  .domain-search-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .domain-hero-input {
+    height: 56px;
+    font-size: 0.85rem;
+  }
+
+  .domain-hero-submit svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .domain-transfer-text {
+    font-size: 0.8rem;
+  }
+}

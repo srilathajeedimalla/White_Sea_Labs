@@ -1,0 +1,240 @@
+/* =========================================
+   WHITE SEA LABS - PREMIUM FOOTER
+   Inspired by Squarespace reference
+========================================= */
+
+.reference-footer {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  padding: 55px clamp(24px, 3vw, 48px) 28px;
+  overflow: hidden;
+}
+
+.reference-footer-inner {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.65fr 3fr;
+  gap: 55px;
+}
+
+/* BRAND */
+
+.reference-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.reference-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.reference-footer-logo svg {
+  flex-shrink: 0;
+}
+
+.reference-footer-logo span {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.reference-footer-brand h2 {
+  margin: 28px 0 0;
+  max-width: 350px;
+  color: #fff;
+  font-size: clamp(23px, 2vw, 29px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+
+/* FOUR COLUMNS */
+
+.reference-footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 48px);
+}
+
+.reference-footer-column {
+  min-width: 0;
+}
+
+.reference-footer-heading,
+.reference-footer-subheading {
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.reference-footer-link-group {
+  margin-bottom: 28px;
+}
+
+.reference-footer-subheading {
+  margin-top: 28px;
+  margin-bottom: 18px;
+}
+
+.reference-footer-column ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reference-footer-link {
+  display: inline-block;
+  color: #929292;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  transition: color 0.25s ease;
+}
+
+.reference-footer-link:hover {
+  color: #fff;
+}
+
+/* BOTTOM AREA */
+
+.reference-footer-bottom {
+  max-width: 1800px;
+  margin: 25px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, .23);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+}
+
+.reference-footer-accreditation {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-globe-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 34px;
+  color: #fff;
+}
+
+.reference-footer-accreditation p {
+  margin: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.reference-footer-copyright {
+  margin: 0;
+  color: #858585;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .reference-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .reference-footer-brand h2 {
+    margin-top: 18px;
+  }
+
+  .reference-footer-columns {
+    gap: 30px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .reference-footer {
+    padding: 42px 22px 25px;
+  }
+
+  .reference-footer-inner {
+    gap: 45px;
+  }
+
+  .reference-footer-logo span {
+    font-size: 19px;
+  }
+
+  .reference-footer-brand h2 {
+    font-size: 25px;
+  }
+
+  .reference-footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 22px;
+  }
+
+  .reference-footer-heading,
+  .reference-footer-subheading {
+    font-size: 13px;
+  }
+
+  .reference-footer-link {
+    font-size: 12px;
+  }
+
+  .reference-footer-column ul {
+    gap: 11px;
+  }
+
+  .reference-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .reference-footer-copyright {
+    text-align: left;
+    font-size: 11px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .reference-footer-columns {
+    gap: 28px 14px;
+  }
+
+  .reference-footer-link {
+    font-size: 11px;
+  }
+
+  .reference-footer-logo span {
+    font-size: 16px;
+  }
+}
