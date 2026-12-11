@@ -1,6 +1,4 @@
-/* =========================================
-   SQUARESPACE STYLE DOMAIN SEARCH SECTION
-========================================= */
+/* Service invitation within the existing section layout. */
 
 .ai-section.domain-hero-section {
   position: relative;
@@ -32,11 +30,9 @@
   text-align: center;
 }
 
-/* Heading */
-
 .domain-hero-header {
   max-width: 700px;
-  margin: 0 auto 62px;
+  margin: 0 auto 42px;
 }
 
 .domain-hero-title {
@@ -49,110 +45,32 @@
   margin: 0;
 }
 
-/* Search Wrapper */
+.domain-hero-description {
+  max-width: 640px;
+  margin: 22px auto 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
+  line-height: 1.65;
+}
 
 .domain-hero-search-wrapper {
   width: 100%;
   max-width: 756px;
   margin: 0 auto;
+  text-align: center;
 }
 
-/* Search Bar */
-
-.domain-hero-search {
-  display: flex;
-  align-items: center;
-
-  width: 100%;
-  min-height: 68px;
-
-  background: #303030;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
-
-  padding: 0 20px 0 26px;
-
-  transition:
-    border-color 0.3s ease,
-    background 0.3s ease;
-}
-
-.domain-hero-search:focus-within {
-  border-color: rgba(255, 255, 255, 0.35);
-  background: #363636;
-}
-
-/* Search Icon */
-
-.domain-search-icon {
-  display: flex;
+.domain-hero-cta {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  flex-shrink: 0;
+  min-height: 60px;
+  padding: 0 34px;
+  text-decoration: none;
 }
-
-.domain-search-icon svg {
-  width: 23px;
-  height: 23px;
-}
-
-/* Input */
-
-.domain-hero-input {
-  flex: 1;
-  min-width: 0;
-  height: 66px;
-
-  background: transparent;
-  border: none;
-  outline: none;
-
-  padding: 0 20px;
-
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 1rem;
-}
-
-.domain-hero-input::placeholder {
-  color: #777777;
-  opacity: 1;
-}
-
-/* Arrow Button */
-
-.domain-hero-submit {
-  width: 44px;
-  height: 44px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-
-  color: #ffffff;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-
-  transition: transform 0.25s ease;
-}
-
-.domain-hero-submit:hover {
-  transform: translateX(5px);
-}
-
-.domain-hero-submit svg {
-  width: 25px;
-  height: 25px;
-}
-
-/* Transfer Domain Text */
 
 .domain-transfer-text {
-  margin-top: 38px;
+  margin-top: 30px;
 
   color: #ffffff;
   font-size: 0.875rem;
@@ -172,15 +90,6 @@
   opacity: 0.7;
 }
 
-/* Search Result */
-
-.domain-hero-result {
-  margin: 20px auto 0;
-  color: #ffffff;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
 /* Responsive */
 
 @media (max-width: 768px) {
@@ -189,27 +98,16 @@
     padding: 190px 22px 120px;
   }
 
-  .domain-hero-header {
-    margin-bottom: 48px;
-  }
-
   .domain-hero-title {
     font-size: clamp(2.1rem, 6vw, 3rem);
   }
 
-  .domain-hero-search {
-    min-height: 62px;
-    padding: 0 14px 0 18px;
-  }
-
-  .domain-hero-input {
-    height: 60px;
-    font-size: 0.9rem;
-    padding: 0 12px;
+  .domain-hero-description {
+    font-size: 0.95rem;
   }
 
   .domain-transfer-text {
-    margin-top: 30px;
+    margin-top: 26px;
   }
 }
 
@@ -224,28 +122,8 @@
     line-height: 1.15;
   }
 
-  .domain-hero-header {
-    margin-bottom: 38px;
-  }
-
-  .domain-hero-search {
-    min-height: 58px;
-    padding: 0 10px 0 14px;
-  }
-
-  .domain-search-icon svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .domain-hero-input {
-    height: 56px;
-    font-size: 0.85rem;
-  }
-
-  .domain-hero-submit svg {
-    width: 22px;
-    height: 22px;
+  .domain-hero-description {
+    font-size: 0.9rem;
   }
 
   .domain-transfer-text {

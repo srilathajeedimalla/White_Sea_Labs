@@ -85,13 +85,13 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right: LOG IN & GET STARTED */}
+        {/* Right: approach link and consultation action */}
         <div className="header-actions">
-          <a href="#cta" className="login-link" onClick={() => setActiveMenu(null)}>
-            LOG IN
+          <a href="#how-to-build-accordion" className="login-link" onClick={() => setActiveMenu(null)}>
+            OUR APPROACH
           </a>
           <a href="#cta" className="header-cta-btn" onClick={() => setActiveMenu(null)}>
-            GET STARTED
+            BOOK A CONSULTATION
           </a>
 
           <button
@@ -198,11 +198,11 @@ export default function Header() {
             </a>
           ))}
           <div className="mobile-drawer-footer">
-            <a href="#cta" className="mobile-cart" onClick={() => setMobileOpen(false)}>
-              LOG IN
+            <a href="#how-to-build-accordion" className="mobile-cart" onClick={() => setMobileOpen(false)}>
+              OUR APPROACH
             </a>
             <a href="#cta" className="btn-primary mobile-cta" onClick={() => setMobileOpen(false)}>
-              GET STARTED
+              BOOK A CONSULTATION
             </a>
           </div>
         </nav>

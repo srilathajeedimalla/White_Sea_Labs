@@ -4,13 +4,12 @@ import { MEDIA } from '../config/media';
 import './MadeWithSection.css';
 
 export default function MadeWithSection() {
-  const cards = [
-    ...MEDIA.gallery,
-    ...MEDIA.gallery,
-    ...MEDIA.gallery,
-  ].map((item, index) => ({
-    ...item,
-    src: MEDIA.madeWithGallery[index],
+  const cards = MEDIA.madeWithGallery.map((src, index) => ({
+    id: `concept-${index + 1}`,
+    src,
+    alt: `Illustrative digital interface concept ${index + 1}`,
+    category: 'INTERFACE STUDY',
+    title: `Concept ${String(index + 1).padStart(2, '0')}`,
   }));
 
   return (
@@ -40,16 +39,16 @@ export default function MadeWithSection() {
 
         <div className="madewith-center-content">
           <p className="madewith-eyebrow">
-            CREATIVE DIGITAL EXPERIENCES
+            ILLUSTRATIVE DIRECTIONS
           </p>
 
           <h2>
-            Made with
-            <span> White Sea Labs</span>
+            Digital experiences,
+            <span> shaped around you</span>
           </h2>
 
           <p className="madewith-description">
-            Ideas transformed into exceptional digital experiences.
+            Visual studies of digital interfaces, offered as inspiration rather than client case studies.
           </p>
         </div>
 

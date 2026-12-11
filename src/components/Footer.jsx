@@ -4,116 +4,53 @@ import './Footer.css';
 
 const footerGroups = [
   {
-    title: 'Products',
+    title: 'Services',
     groups: [
       {
         links: [
-          'Website Templates',
-          'Websites',
-          'Domains',
-          'AI Website Builder',
-          'Design Intelligence',
-          'Online Stores',
-          'Services',
-          'Invoicing',
-          'Scheduling',
-          'Content & Memberships',
-          'Donations',
-          'Payments',
-          'Marketing Tools',
-          'Professional Email',
-          'Feature List',
-          'Product Updates',
-          'Pricing',
+          'Web Applications',
+          'Mobile Apps',
+          'AI Agents',
+          'AI Automations',
+          'SEO & AEO',
         ],
       },
     ],
   },
   {
-    title: 'Solutions',
+    title: 'Capabilities',
     groups: [
       {
         links: [
-          'Creative Services',
-          'Professional Services',
-          'Education & Training',
-          'Beauty',
-          'Sports & Fitness',
-          'Health & Wellness',
-          'Home Services',
-          'Events & Experiences',
-          'Charities & Nonprofits',
-          'Personal',
-        ],
-      },
-      {
-        heading: 'Resources',
-        links: [
-          'Customer Examples',
-          'Website Collection',
-          'Extensions',
-          'White Sea Labs Blog',
-          'Free Tools',
-          'Business Name Generator',
-          'Logo Maker',
+          'Product Discovery',
+          'Digital Experiences',
+          'System Integrations',
+          'Workflow Design',
+          'Search Foundations',
         ],
       },
     ],
   },
   {
-    title: 'From White Sea Labs',
+    title: 'Our Approach',
     groups: [
       {
         links: [
-          'Scheduling',
-          'Bio Sites',
-          'Email Campaigns',
-          'Website Builder for Pros',
-        ],
-      },
-      {
-        heading: 'Programs',
-        links: [
-          'Partner Program',
-          'Affiliates',
-          'Students',
-        ],
-      },
-      {
-        heading: 'Support',
-        links: [
-          'Help Center',
-          'Community',
-          'Webinars',
-          'Contact Support',
-          'Developer Resources',
-          'System Status',
+          'How We Work',
+          'Frequently Asked Questions',
+          'Start a Project',
         ],
       },
     ],
   },
   {
-    title: 'Company',
+    title: 'White Sea Labs',
     groups: [
       {
         links: [
-          'About',
-          'Careers',
-          'Our Brand',
-          'Accessibility',
-          'Newsroom',
-          'Press & Media',
-          'Contact Us',
-        ],
-      },
-      {
-        heading: 'Follow',
-        links: [
-          'Instagram',
-          'YouTube',
-          'LinkedIn',
-          'Facebook',
-          'X',
+          'What We Do',
+          'AI Services',
+          'Book a Consultation',
         ],
       },
     ],
@@ -121,62 +58,22 @@ const footerGroups = [
 ];
 
 const footerLinks = {
-  'Website Templates': '#showcase',
-  Websites: '#hero',
-  Domains: '#domains',
-  'AI Website Builder': '#ai-builder',
-  'Design Intelligence': '#ai-builder',
-  'Online Stores': '#grow-business',
-  Services: '#grow-business',
-  Invoicing: '#grow-business',
-  Scheduling: '#grow-business',
-  'Content & Memberships': '#grow-business',
-  Donations: '#grow-business',
-  Payments: '#grow-business',
-  'Marketing Tools': '#platform-features',
-  'Professional Email': '#platform-features',
-  'Feature List': '#platform-features',
-  'Product Updates': '#platform-features',
-  Pricing: '#cta',
-  'Creative Services': '#grow-business',
-  'Professional Services': '#grow-business',
-  'Education & Training': '#grow-business',
-  Beauty: '#grow-business',
-  'Sports & Fitness': '#grow-business',
-  'Health & Wellness': '#grow-business',
-  'Home Services': '#grow-business',
-  'Events & Experiences': '#grow-business',
-  'Charities & Nonprofits': '#grow-business',
-  Personal: '#showcase',
-  'Customer Examples': '#trusted',
-  'Website Collection': '#showcase',
-  Extensions: '#platform-features',
-  'White Sea Labs Blog': '#showcase',
-  'Free Tools': '#domains',
-  'Business Name Generator': '#domains',
-  'Logo Maker': '#showcase',
-  'Help Center': '#support',
-  Community: '#support',
-  Webinars: '#support',
-  'Contact Support': '#support',
-  'Developer Resources': '#support',
-  'System Status': '#footer',
-  About: '#statistics',
-  Careers: '#cta',
-  'Our Brand': '#footer',
-  Accessibility: '#footer',
-  Newsroom: '#showcase',
-  'Press & Media': '#footer',
-  'Contact Us': '#support',
-  Instagram: 'https://www.instagram.com/',
-  YouTube: 'https://www.youtube.com/',
-  LinkedIn: 'https://www.linkedin.com/',
-  Facebook: 'https://www.facebook.com/',
-  X: 'https://x.com/',
-  'Website Builder for Pros': '#platform-features',
-  'Partner Program': '#trusted',
-  Affiliates: '#trusted',
-  Students: '#trusted',
+  'Web Applications': '#grow-business',
+  'Mobile Apps': '#grow-business',
+  'AI Agents': '#grow-business',
+  'AI Automations': '#grow-business',
+  'SEO & AEO': '#grow-business',
+  'Product Discovery': '#platform-features',
+  'Digital Experiences': '#platform-features',
+  'System Integrations': '#platform-features',
+  'Workflow Design': '#platform-features',
+  'Search Foundations': '#platform-features',
+  'How We Work': '#how-to-build-accordion',
+  'Frequently Asked Questions': '#faq-accordion',
+  'Start a Project': '#support-accordion',
+  'What We Do': '#grow-business',
+  'AI Services': '#ai-services',
+  'Book a Consultation': '#cta',
 };
 
 export default function Footer() {
@@ -201,7 +98,7 @@ export default function Footer() {
             <span>WHITE SEA LABS</span>
           </a>
 
-          <h2>A website makes it real</h2>
+          <h2>Digital work, built around your goals.</h2>
 
         </div>
 
@@ -237,24 +134,6 @@ export default function Footer() {
                         <a
                           href={footerLinks[label] || '#footer'}
                           className="reference-footer-link"
-                          target={
-                            label === 'Instagram' ||
-                              label === 'YouTube' ||
-                              label === 'LinkedIn' ||
-                              label === 'Facebook' ||
-                              label === 'X'
-                              ? '_blank'
-                              : undefined
-                          }
-                          rel={
-                            label === 'Instagram' ||
-                              label === 'YouTube' ||
-                              label === 'LinkedIn' ||
-                              label === 'Facebook' ||
-                              label === 'X'
-                              ? 'noopener noreferrer'
-                              : undefined
-                          }
                         >
                           {label}
                         </a>
@@ -285,13 +164,13 @@ export default function Footer() {
           <p>
             WHITE SEA LABS
             <br />
-            Creative digital experiences.
+            Web, mobile, AI, automation, and search.
           </p>
         </div>
 
         <p className="reference-footer-copyright">
           © {currentYear} WHITE SEA LABS. All rights reserved.
-          <span> Designed with purpose.</span>
+          <span> Built with purpose.</span>
         </p>
 
       </div>

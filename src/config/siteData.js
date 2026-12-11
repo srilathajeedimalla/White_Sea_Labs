@@ -1,302 +1,221 @@
-/**
- * Centralized Site Data & Editable Statistics for WHITE SEA LABS
- *
- * NOTE: Statistics below are replaceable demo values. Update them here
- * when actual White Sea Labs business figures are ready.
- */
-
 export const SITE_DATA = {
   brand: {
     name: 'WHITE SEA LABS',
-    tagline: 'A website makes it real.',
-    copyright: `© ${new Date().getFullYear()} WHITE SEA LABS. All rights reserved.`,
+    tagline: 'Digital work, built around your goals.',
+    copyright: '© 2025 White Sea Labs. All rights reserved.',
   },
 
   navLinks: [
     {
-      label: 'PRODUCTS',
-      href: '#platform-features',
-      columns: [
-        {
-          heading: 'WEBSITE',
-          links: [
-            { label: 'Websites', href: '#hero' },
-            { label: 'Website Templates', href: '#showcase' },
-            { label: 'AI Website Builder', href: '#ai-builder' },
-            { label: 'Design Intelligence', href: '#ai-builder' },
-            { label: 'Ecommerce', href: '#grow-business' },
-            { label: 'Portfolios', href: '#showcase' },
-            { label: 'Blogs', href: '#grow-business' },
-            { label: 'Analytics', href: '#platform-features' },
-          ],
-          footerLink: { label: 'View All Features', href: '#platform-features' },
-        },
-        {
-          heading: 'BUSINESS',
-          links: [
-            { label: 'Services', href: '#grow-business' },
-            { label: 'Online Stores', href: '#grow-business' },
-            { label: 'Invoicing', href: '#grow-business' },
-            { label: 'Scheduling', href: '#grow-business' },
-            { label: 'Limited Releases', href: '#grow-business' },
-            { label: 'Content & Memberships', href: '#grow-business' },
-            { label: 'Donations', href: '#grow-business' },
-            { label: 'Financial Solutions', href: '#platform-features' },
-          ],
-        },
-        {
-          heading: 'MARKETING',
-          links: [
-            { label: 'Marketing Tools', href: '#platform-features' },
-            { label: 'Email Campaigns', href: '#platform-features' },
-            { label: 'SMS Campaigns', href: '#platform-features' },
-            { label: 'SEO Tools', href: '#platform-features' },
-            { label: 'AI Visibility', href: '#ai-builder' },
-            { label: 'Free Tools', href: '#domains' },
-          ],
-          subSection: {
-            heading: 'BUSINESS TOOLS',
-            links: [
-              { label: 'Domain Search', href: '#domains' },
-              { label: 'Domain Transfer', href: '#domains' },
-              { label: 'Business Email', href: '#platform-features' },
-            ],
-          },
-        },
-      ],
-      cards: [
-        {
-          title: 'Build with AI',
-          description: 'Create a personalized website with ease',
-          href: '#ai-builder',
-          hasPromptPreview: true,
-        },
-        {
-          title: 'White Sea Labs for Pros',
-          description: 'Powerful enough for pros, easy enough for clients',
-          href: '#trusted',
-        },
-        {
-          title: 'Circle',
-          description: 'The partner program for freelancers and agencies',
-          href: '#showcase',
-        },
-      ],
-    },
-    {
-      label: 'SOLUTIONS',
+      label: 'SERVICES',
       href: '#grow-business',
       columns: [
         {
-          heading: 'BY INDUSTRY',
+          heading: 'WEB & MOBILE',
           links: [
-            { label: 'Creative Services', href: '#grow-business' },
-            { label: 'Professional Services', href: '#grow-business' },
-            { label: 'Education & Training', href: '#grow-business' },
-            { label: 'Beauty', href: '#grow-business' },
-            { label: 'Sports & Fitness', href: '#grow-business' },
+            { label: 'Web Applications', href: '#grow-business' },
+            { label: 'Mobile Apps', href: '#grow-business' },
           ],
         },
         {
-          heading: 'MORE INDUSTRIES',
+          heading: 'AI SYSTEMS',
           links: [
-            { label: 'Health & Wellness', href: '#grow-business' },
-            { label: 'Home Services', href: '#grow-business' },
-            { label: 'Events & Experiences', href: '#grow-business' },
-            { label: 'Charities & Nonprofits', href: '#grow-business' },
-            { label: 'Personal Websites', href: '#showcase' },
+            { label: 'AI Agents', href: '#grow-business' },
+            { label: 'AI Automations', href: '#grow-business' },
+          ],
+        },
+        {
+          heading: 'SEARCH & GROWTH',
+          links: [
+            { label: 'SEO & AEO', href: '#grow-business' },
+            { label: 'How We Work', href: '#how-to-build-accordion' },
           ],
         },
       ],
       cards: [
         {
-          title: 'Start Your Trial',
-          description: 'Launch your site with no credit card required',
-          href: '#cta',
+          title: 'Web & mobile',
+          description: 'Digital products built around real user needs.',
+          href: '#grow-business',
         },
         {
-          title: 'Made with White Sea Labs',
-          description: 'Explore real websites built on the platform',
-          href: '#showcase',
+          title: 'AI & automation',
+          description: 'Practical systems that fit your workflows.',
+          href: '#ai-services',
+        },
+        {
+          title: 'Search visibility',
+          description: 'Clear foundations for search and answer engines.',
+          href: '#grow-business',
         },
       ],
     },
     {
-      label: 'RESOURCES',
-      href: '#how-to-build',
+      label: 'OUR APPROACH',
+      href: '#how-to-build-accordion',
       columns: [
         {
-          heading: 'LEARN & SUPPORT',
+          heading: 'DELIVERY',
           links: [
-            { label: 'Help Center', href: '#support' },
-            { label: 'Tutorials', href: '#how-to-build' },
-            { label: 'Blog', href: '#showcase' },
-            { label: 'Customer Support', href: '#support' },
-            { label: 'Frequently Asked Questions', href: '#faq' },
+            { label: 'Discovery & Scope', href: '#how-to-build-accordion' },
+            { label: 'Design & Development', href: '#how-to-build-accordion' },
+            { label: 'Launch & Improvement', href: '#how-to-build-accordion' },
           ],
         },
         {
-          heading: 'INSPIRATION',
+          heading: 'START A PROJECT',
           links: [
-            { label: 'Made with White Sea Labs', href: '#showcase' },
-            { label: 'Trusted Entrepreneurs', href: '#trusted' },
-            { label: 'AI Website Builder', href: '#ai-builder' },
+            { label: 'Frequently Asked Questions', href: '#faq-accordion' },
+            { label: 'Start a Project', href: '#support-accordion' },
           ],
         },
       ],
       cards: [
         {
-          title: 'How to Build a Website',
-          description: 'Step-by-step video guide to launching your site',
-          href: '#how-to-build',
+          title: 'A clear process',
+          description: 'From the first conversation to a considered launch.',
+          href: '#how-to-build-accordion',
         },
         {
-          title: '24/7 Support',
-          description: 'Get help whenever you need it',
-          href: '#support',
+          title: 'A practical next step',
+          description: 'Start with the goal, then shape the right scope.',
+          href: '#support-accordion',
+        },
+      ],
+    },
+    {
+      label: 'ABOUT',
+      href: '#trusted',
+      columns: [
+        {
+          heading: 'WHITE SEA LABS',
+          links: [
+            { label: 'What We Do', href: '#grow-business' },
+            { label: 'Our Approach', href: '#how-to-build-accordion' },
+          ],
+        },
+        {
+          heading: 'START HERE',
+          links: [
+            { label: 'FAQs', href: '#faq-accordion' },
+            { label: 'Book a Consultation', href: '#cta' },
+          ],
+        },
+      ],
+      cards: [
+        {
+          title: 'Digital services, considered',
+          description: 'Web, mobile, AI, automation, and search.',
+          href: '#grow-business',
+        },
+        {
+          title: 'Let’s talk about your project',
+          description: 'Explore a sensible starting point for your goals.',
+          href: '#cta',
         },
       ],
     },
   ],
 
-  // Editable statistics for the Black Statistics Section
-  // (Replaceable demo values)
   statistics: {
-    intro: 'Join millions of entrepreneurs who run their business on White Sea Labs.',
+    intro: 'Each engagement moves through three clear stages.',
     items: [
-      {
-        id: 'entrepreneurs',
-        target: 14,
-        suffix: 'M+',
-        prefix: '',
-        label: 'Entrepreneurs Served',
-      },
-      {
-        id: 'earned',
-        target: 36,
-        suffix: 'B+',
-        prefix: '$',
-        label: 'Earned by Entrepreneurs',
-      },
-      {
-        id: 'countries',
-        target: 200,
-        suffix: '+',
-        prefix: '',
-        label: 'Countries & Territories',
-      },
+      { id: 'discover', target: 1, prefix: '0', suffix: '', label: 'Understand the goal' },
+      { id: 'build', target: 2, prefix: '0', suffix: '', label: 'Design and develop' },
+      { id: 'improve', target: 3, prefix: '0', suffix: '', label: 'Launch and refine' },
     ],
   },
-
-  domainSuggestions: [
-    'whitesealabs.studio',
-    'yourbrand.com',
-    'atelier-north.co',
-    'monolith.design',
-    'lumencraft.shop',
-  ],
 
   tutorialSteps: [
     {
       step: '01',
-      title: 'Choose a starting point',
-      description: 'Select an editorial template or let our AI Builder generate a tailored layout in seconds.',
+      title: 'Understand the brief',
+      description: 'We align on users, constraints, and the outcome you need.',
     },
     {
       step: '02',
-      title: 'Customize your design',
-      description: 'Refine typography, color palettes, and fluid grid sections with our intuitive visual editor.',
+      title: 'Shape the solution',
+      description: 'We map the experience, technical approach, and delivery plan before build work.',
     },
     {
       step: '03',
-      title: 'Add commerce & tools',
-      description: 'Connect your domain, launch an online store, or enable client scheduling and invoicing.',
+      title: 'Build and connect',
+      description: 'We develop the web or mobile product, AI capability, automation, or search improvements in scope.',
     },
     {
       step: '04',
-      title: 'Publish to the world',
-      description: 'Go live with built-in performance, responsive scaling, and 24/7 customer support.',
+      title: 'Launch and refine',
+      description: 'We test the work, prepare release, and identify practical next improvements.',
     },
   ],
 
   faqs: [
     {
-      id: 'faq-1',
-      question: 'How do I create a website?',
+      question: 'What services does White Sea Labs offer?',
       answer:
-        'Start by choosing a professionally designed template or answering a few prompts in our AI Builder. From there, customize your pages, upload your media, connect a domain, and publish with one click.',
+        'Our services include web application development, mobile app development, AI agents, AI automations, and SEO and AEO optimization.',
     },
     {
-      id: 'faq-2',
-      question: 'Can I customize website templates?',
+      question: 'How does a project begin?',
       answer:
-        'Yes. Every White Sea Labs template is completely flexible. You can adjust typography, color palettes, section layouts, spacing, and animations without writing code.',
+        'We start by understanding your goals, users, and constraints, then shape a practical scope and next steps.',
     },
     {
-      id: 'faq-3',
-      question: 'Can I use my own domain?',
+      question: 'Can you build both web and mobile products?',
       answer:
-        'You can register a new domain directly through White Sea Labs or connect an existing domain you already own.',
+        'Yes. We work on web applications and mobile apps, with the approach shaped around the product and its users.',
     },
     {
-      id: 'faq-4',
-      question: 'Can I build an online store?',
+      question: 'Can AI be connected to our existing workflows?',
       answer:
-        'Yes. White Sea Labs includes full e-commerce capabilities—product catalogs, inventory tracking, secure checkout, subscriptions, and digital downloads.',
+        'For AI agent and automation work, we first map the tasks, tools, and boundaries involved, then define an appropriate solution.',
     },
     {
-      id: 'faq-5',
-      question: 'Does White Sea Labs provide AI website building?',
+      question: 'What do SEO and AEO optimization cover?',
       answer:
-        'Yes. Our AI Website Builder helps you go from an initial idea to a structured, styled website draft complete with tailored layouts and copy suggestions.',
+        'The work is scoped to your site and goals, and can include improving how content and technical structure are understood by search and answer engines.',
     },
     {
-      id: 'faq-6',
-      question: 'Can I edit my website after publishing?',
+      question: 'Can you help with an existing product or website?',
       answer:
-        'Absolutely. You can update text, swap images and videos, add new pages, or redesign sections anytime—even after your site is live.',
+        'We can discuss the current experience and identify whether development, automation, or search optimization is the right fit.',
     },
   ],
 
   footerColumns: [
     {
-      title: 'Products',
+      title: 'Services',
       links: [
-        { label: 'Website Builder', href: '#hero' },
-        { label: 'AI Builder', href: '#ai-builder' },
-        { label: 'Templates', href: '#showcase' },
-        { label: 'Website Editor', href: '#platform-features' },
-        { label: 'Online Store', href: '#grow-business' },
+        { label: 'Web Applications', href: '#grow-business' },
+        { label: 'Mobile Apps', href: '#grow-business' },
+        { label: 'AI Agents', href: '#grow-business' },
+        { label: 'AI Automations', href: '#grow-business' },
+        { label: 'SEO & AEO', href: '#grow-business' },
       ],
     },
     {
-      title: 'Solutions',
+      title: 'Capabilities',
       links: [
-        { label: 'Business', href: '#grow-business' },
-        { label: 'Portfolio', href: '#showcase' },
-        { label: 'Services', href: '#grow-business' },
-        { label: 'Creative Studios', href: '#trusted' },
-        { label: 'Education', href: '#grow-business' },
+        { label: 'Product Discovery', href: '#platform-features' },
+        { label: 'Digital Experiences', href: '#platform-features' },
+        { label: 'Workflow Design', href: '#platform-features' },
+        { label: 'Search Foundations', href: '#platform-features' },
       ],
     },
     {
-      title: 'Resources',
+      title: 'Our Approach',
       links: [
-        { label: 'Help Center', href: '#support' },
-        { label: 'Tutorials', href: '#how-to-build' },
-        { label: 'Blog', href: '#showcase' },
-        { label: 'Guides', href: '#how-to-build' },
-        { label: 'Customer Support', href: '#support' },
+        { label: 'How We Work', href: '#how-to-build-accordion' },
+        { label: 'FAQs', href: '#faq-accordion' },
+        { label: 'Start a Project', href: '#support-accordion' },
       ],
     },
     {
-      title: 'Company',
+      title: 'White Sea Labs',
       links: [
-        { label: 'About Us', href: '#statistics' },
-        { label: 'Contact', href: '#support' },
-        { label: 'Careers', href: '#cta' },
-        { label: 'Privacy Policy', href: '#footer' },
-        { label: 'Terms & Conditions', href: '#footer' },
+        { label: 'What We Do', href: '#grow-business' },
+        { label: 'AI Services', href: '#ai-services' },
+        { label: 'Book a Consultation', href: '#cta' },
       ],
     },
   ],

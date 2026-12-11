@@ -1,10 +1,27 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SITE_DATA } from '../config/siteData';
 import './HowToBuildSection.css';
 
 export default function HowToBuildSection() {
   const [openSection, setOpenSection] = useState(null);
+
+  useEffect(() => {
+    const sectionsByHash = {
+      '#how-to-build-accordion': 'how-to-build',
+      '#faq-accordion': 'faq',
+      '#support-accordion': 'support',
+    };
+
+    const openLinkedSection = () => {
+      const section = sectionsByHash[window.location.hash];
+      if (section) setOpenSection(section);
+    };
+
+    openLinkedSection();
+    window.addEventListener('hashchange', openLinkedSection);
+    return () => window.removeEventListener('hashchange', openLinkedSection);
+  }, []);
 
   const toggleSection = (section) => {
     setOpenSection((current) =>
@@ -15,7 +32,7 @@ export default function HowToBuildSection() {
   const sections = [
     {
       id: 'how-to-build',
-      title: 'How to build a website',
+      title: 'How We Work',
     },
     {
       id: 'faq',
@@ -23,7 +40,7 @@ export default function HowToBuildSection() {
     },
     {
       id: 'support',
-      title: '24/7 Support',
+      title: 'Starting a Project',
     },
   ];
 
@@ -64,8 +81,7 @@ export default function HowToBuildSection() {
                 {section.id === 'how-to-build' && (
                   <div className="accordion-inner-content">
                     <p className="accordion-intro">
-                      Go from an initial concept to a live,
-                      responsive website with White Sea Labs.
+                      A clear process keeps each project focused, from discovery through launch.
                     </p>
 
                     <div className="accordion-steps">
@@ -99,7 +115,7 @@ export default function HowToBuildSection() {
                       {SITE_DATA.faqs.map((item) => (
                         <div
                           className="accordion-faq-item"
-                          key={item.id}
+                          key={item.question}
                         >
                           <h3>{item.question}</h3>
                           <p>{item.answer}</p>
@@ -112,17 +128,16 @@ export default function HowToBuildSection() {
                 {section.id === 'support' && (
                   <div className="accordion-inner-content">
                     <p className="accordion-intro">
-                      Get the help you need to build and grow
-                      your online presence.
+                      Outline your goals, users, and constraints to identify the right service and a practical scope.
                     </p>
 
                     <div className="accordion-support-actions">
-                      <a href="#faq-accordion">
-                        Visit Help Center →
+                      <a href="#grow-business">
+                        Explore services →
                       </a>
 
-                      <a href="#footer">
-                        Contact White Sea Labs →
+                      <a href="#faq-accordion">
+                        Read FAQs →
                       </a>
                     </div>
                   </div>

@@ -47,7 +47,7 @@ export default function FloatingGallery() {
   return (
     <section
       className="floating-gallery-section"
-      aria-label="Website preview showcase"
+      aria-label="Illustrative digital interface concepts"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}

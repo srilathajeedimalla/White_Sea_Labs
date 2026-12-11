@@ -47,10 +47,10 @@ export default function PlatformFeatures() {
     >
       <div className="container">
         <div className={`platform-header reveal ${isVisible ? 'is-visible' : ''}`}>
-          <h2 className="platform-title">Everything you need on one platform</h2>
+          <h2 className="platform-title">A considered approach to every build</h2>
           <p className="platform-subtitle">
-            Power your day-to-day with all the tools and AI guidance you need to manage your
-            business, seamlessly integrated in one place.
+            From discovery and technical foundations to integrations, delivery, and search,
+            each engagement is shaped around your goals.
           </p>
         </div>
 

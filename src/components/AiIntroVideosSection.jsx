@@ -40,40 +40,38 @@ export default function AiIntroVideosSection() {
   const [ref, isVisible] = useInView();
 
   return (
-    <section ref={ref} className="ai-intro-section">
+    <section id="ai-services" ref={ref} className="ai-intro-section">
       <div className="container">
         <div className={`ai-intro-header reveal ${isVisible ? 'is-visible' : ''}`}>
           <div className="ai-intro-dots" aria-hidden="true">
             <span className="dot-lg" />
             <span className="dot-sm" />
           </div>
-          <h2 className="ai-intro-title">Getting started has never been easier with AI</h2>
-          <p className="ai-intro-subtitle">No experience required.</p>
+          <h2 className="ai-intro-title">Technology, shaped around your work</h2>
+          <p className="ai-intro-subtitle">Useful products. Practical AI. Thoughtful automation.</p>
         </div>
 
         <div className={`ai-intro-videos-grid reveal ${isVisible ? 'is-visible' : ''}`}>
           <VideoCard
-            src={MEDIA.aiBuilder.leftVideoSrc}
-            poster={MEDIA.aiBuilder.leftPosterSrc}
-            label="DIGITAL INNOVATION"
-            title="Creative Digital Experiences"
-            description="Transforming ideas into powerful digital experiences through modern web technologies, creative design, and intelligent solutions."
+            src={MEDIA.aiServices.leftVideoSrc}
+            poster={MEDIA.aiServices.leftPosterSrc}
+            label="AI AGENTS"
+            title="Assistants with a purpose"
+            description="Task-focused agents designed around your knowledge, tools, and workflows."
             isVisible={isVisible}
           />
           <VideoCard
-            src={MEDIA.aiBuilder.rightVideoSrc}
-            poster={MEDIA.aiBuilder.rightPosterSrc}
-            label="OUR EXPERTISE"
-            title="Technology Meets Creativity"
-            description="Explore how our innovative solutions combine design, technology, and AI to create meaningful digital experiences."
+            src={MEDIA.aiServices.rightVideoSrc}
+            poster={MEDIA.aiServices.rightPosterSrc}
+            label="DIGITAL DELIVERY"
+            title="From idea to usable software"
+            description="Web and mobile development shaped around your users and how your business works."
             isVisible={isVisible}
           />
         </div>
-        {/* Squarespace-style content below videos */}
         <div className={`ai-intro-bottom-content reveal ${isVisible ? 'is-visible' : ''}`}>
-
           <p className="ai-intro-bottom-text">
-            Blueprint AI, one of TIME'S Best Inventions of 2025*
+            Clear scope. Thoughtful build. Practical next steps.
           </p>
         </div>
       </div>

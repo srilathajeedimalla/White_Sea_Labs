@@ -41,19 +41,19 @@ export default function FinalCtaSection() {
             }`}
         >
           <h2 className="cta-title">
-            Start your free website trial
-            <span> today</span>
+              Let’s build what’s next
+              <span> together</span>
           </h2>
 
           <p className="cta-subtitle">
-            No credit card required. Cancel anytime.
+              Bring us your goal. We’ll help shape a practical path forward.
           </p>
 
           <a
-            href="#hero"
+              href="#support-accordion"
             className="cta-btn"
           >
-            GET STARTED
+              BOOK A CONSULTATION
           </a>
         </div>
       </div>

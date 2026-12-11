@@ -38,13 +38,13 @@ export default function Hero() {
 
       {/* Centered Hero Copy */}
       <div className="hero-content container">
-        <p className="hero-eyebrow">All-in-one website platform</p>
-        <h1 className="hero-title">A website makes it real</h1>
+        <p className="hero-eyebrow">WEB, MOBILE, AI & SEARCH SERVICES</p>
+        <h1 className="hero-title">Digital solutions built around your business</h1>
         <div className="hero-cta-group">
           <a href="#cta" className="btn-primary hero-btn">
-            GET STARTED
+            BOOK A CONSULTATION
           </a>
-          <p className="hero-subtext">Start for free. No credit card required.</p>
+          <p className="hero-subtext">Bring your goals. We’ll help shape the next step.</p>
         </div>
       </div>
     </section>
