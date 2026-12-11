@@ -42,6 +42,7 @@
 
 .grow-tab {
   padding: 9px 18px;
+  min-height: 44px;
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
@@ -218,6 +219,20 @@
 }
 
 @media (max-width: 640px) {
+  .grow-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 28px;
+    overflow: visible;
+    padding: 4px 0;
+  }
+
+  .grow-tab {
+    padding: 8px 12px;
+    font-size: 0.8125rem;
+  }
+
   .grow-slide {
     width: 86vw;
   }
@@ -228,5 +243,10 @@
 
   .grow-slide.is-right {
     transform: translateX(calc(100% + 16px));
+  }
+
+  .grow-autoplay-btn {
+    width: 44px;
+    height: 44px;
   }
 }

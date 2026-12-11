@@ -8,6 +8,7 @@
   width: 100%;
   min-height: 720px;
   height: min(85vh, 900px);
+  height: min(85svh, 900px);
   overflow: hidden;
   isolation: isolate;
   display: flex;
@@ -139,6 +140,7 @@
   .cta-section {
     min-height: 650px;
     height: 75vh;
+    height: 75svh;
   }
 
   .cta-title {
@@ -156,6 +158,7 @@
   .cta-section {
     min-height: 600px;
     height: 75vh;
+    height: 75svh;
   }
 
   .cta-content-wrapper {

@@ -130,7 +130,7 @@
   max-width: 460px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 680px) {
   .ai-intro-videos-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -172,7 +172,7 @@
 
 /* Responsive styling */
 
-@media (max-width: 768px) {
+@media (max-width: 680px) {
   .ai-intro-bottom-content {
     padding: 50px 20px 100px;
   }
@@ -187,6 +187,10 @@
 }
 
 @media (max-width: 480px) {
+  .ai-intro-video-card {
+    min-height: clamp(340px, 110vw, 460px);
+  }
+
   .ai-intro-bottom-content {
     padding: 40px 18px 80px;
   }

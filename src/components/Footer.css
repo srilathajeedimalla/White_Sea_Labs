@@ -31,6 +31,7 @@
 .reference-footer-logo {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 12px;
   color: #fff;
   text-decoration: none;
@@ -204,7 +205,11 @@
   }
 
   .reference-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 12px;
+    padding: 5px 0;
   }
 
   .reference-footer-column ul {

@@ -42,7 +42,7 @@
   letter-spacing: 0.02em;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .statistics-grid {
     grid-template-columns: 1fr;
     gap: 40px;

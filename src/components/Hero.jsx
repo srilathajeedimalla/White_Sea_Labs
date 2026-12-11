@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { MEDIA } from '../config/media';
 import './Hero.css';
 
 export default function Hero() {
   const videos = MEDIA.hero.videos;
   const [activeIndex, setActiveIndex] = useState(0);
+  const videoRefs = useRef([]);
 
   useEffect(() => {
     if (videos.length <= 1) return;
@@ -13,6 +14,14 @@ export default function Hero() {
     }, MEDIA.hero.rotationIntervalMs);
     return () => clearInterval(timer);
   }, [videos.length]);
+
+  useEffect(() => {
+    const activeVideo = videoRefs.current[activeIndex];
+    if (!activeVideo) return;
+
+    activeVideo.play().catch(() => {});
+    return () => activeVideo.pause();
+  }, [activeIndex]);
 
   return (
     <section id="hero" className="hero-section">
@@ -24,12 +33,16 @@ export default function Hero() {
             className={`hero-video-slide ${idx === activeIndex ? 'is-active' : ''}`}
           >
             <video
+              ref={(element) => {
+                videoRefs.current[idx] = element;
+              }}
               className="hero-video"
               src={video.src}
-              autoPlay
+              autoPlay={idx === activeIndex}
               muted
               loop
               playsInline
+              preload={idx === activeIndex ? 'auto' : 'none'}
             />
           </div>
         ))}

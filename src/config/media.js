@@ -291,8 +291,4 @@ export const MEDIA = {
     },
   ],
 
-  tutorial: {
-    videoSrc: '/assets/videos/tutorials/tutorial-placeholder.mp4',
-    posterSrc: '/assets/images/tutorial/tutorial-poster.jpg',
-  },
 };

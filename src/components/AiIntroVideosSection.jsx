@@ -21,10 +21,11 @@ function VideoCard({ src, poster, label, title, description, isVisible }) {
         className="ai-intro-video"
         src={src}
         poster={poster}
-        autoPlay
+        autoPlay={isVisible}
         muted
         loop
         playsInline
+        preload={isVisible ? 'auto' : 'none'}
       />
       <div className="ai-intro-video-overlay" />
       <div className="ai-intro-card-content">
