@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { useInView } from '../hooks/useInView';
+import { SITE_DATA } from '../config/siteData';
 import './FinalCtaSection.css';
 
 export default function FinalCtaSection() {
@@ -50,10 +51,12 @@ export default function FinalCtaSection() {
           </p>
 
           <a
-              href="#support-accordion"
+            href={SITE_DATA.contact.whatsapp}
             className="cta-btn"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-              BOOK A CONSULTATION
+            BOOK A CONSULTATION
           </a>
         </div>
       </div>

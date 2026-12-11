@@ -132,6 +132,14 @@ export default function HowToBuildSection() {
                     </p>
 
                     <div className="accordion-support-actions">
+                      <a
+                        href={SITE_DATA.contact.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Start a WhatsApp conversation →
+                      </a>
+
                       <a href="#grow-business">
                         Explore services →
                       </a>

@@ -146,7 +146,7 @@ export const MEDIA = {
       id: 'project-discovery',
       title: 'Project Discovery',
       description: 'Clarify the audience, use cases, and success criteria before build work begins.',
-      src: '/assets/images/features/feature-01.jpg',
+      src: '/assets/images/hero/hero-placeholder-1.jpg',
     },
     {
       id: 'interactive-prototyping',
@@ -166,7 +166,7 @@ export const MEDIA = {
       id: 'technical-foundations',
       title: 'Technical Foundations',
       description: 'Choose architecture and infrastructure to fit the product’s needs and constraints.',
-      src: '/assets/images/features/feature-04.jpg',
+      src: '/assets/images/hero/hero-placeholder-3.jpg',
     },
     {
       id: 'web-app-development',
@@ -178,7 +178,7 @@ export const MEDIA = {
       id: 'mobile-experiences',
       title: 'Mobile Experiences',
       description: 'Design and develop mobile products around real-world use.',
-      src: '/assets/images/features/feature-07.jpg',
+      src: '/assets/images/hero/hero-placeholder-2.jpg',
     },
     {
       id: 'experience-review',

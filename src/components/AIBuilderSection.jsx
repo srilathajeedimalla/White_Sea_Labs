@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { useInView } from '../hooks/useInView';
+import { SITE_DATA } from '../config/siteData';
 import './AIBuilderSection.css';
 
 export default function AIBuilderSection() {
@@ -24,7 +25,12 @@ export default function AIBuilderSection() {
         </div>
 
         <div className={`domain-hero-search-wrapper reveal ${isVisible ? 'is-visible' : ''}`}>
-          <a className="btn-primary domain-hero-cta" href="#support-accordion">
+          <a
+            className="btn-primary domain-hero-cta"
+            href={SITE_DATA.contact.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Book a consultation
           </a>
           <p className="domain-transfer-text">

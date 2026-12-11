@@ -1,8 +1,20 @@
+const WHATSAPP_BOOKING_URL =
+  'https://wa.me/919493344485?text=Hello%20White%20Sea%20Labs%2C%20I%20would%20like%20to%20book%20a%20consultation.';
+
 export const SITE_DATA = {
   brand: {
     name: 'WHITE SEA LABS',
     tagline: 'Digital work, built around your goals.',
     copyright: '© 2025 White Sea Labs. All rights reserved.',
+  },
+
+  contact: {
+    whatsapp: WHATSAPP_BOOKING_URL,
+    email: 'support@whitesealabs.com',
+    social: {
+      instagram: 'https://www.instagram.com/whitesealabs/',
+      linkedin: 'https://www.linkedin.com/company/whitesealabs/',
+    },
   },
 
   navLinks: [
@@ -98,7 +110,7 @@ export const SITE_DATA = {
           heading: 'START HERE',
           links: [
             { label: 'FAQs', href: '#faq-accordion' },
-            { label: 'Book a Consultation', href: '#cta' },
+            { label: 'Book a Consultation', href: WHATSAPP_BOOKING_URL },
           ],
         },
       ],
@@ -111,7 +123,7 @@ export const SITE_DATA = {
         {
           title: 'Let’s talk about your project',
           description: 'Explore a sensible starting point for your goals.',
-          href: '#cta',
+          href: WHATSAPP_BOOKING_URL,
         },
       ],
     },
@@ -215,7 +227,7 @@ export const SITE_DATA = {
       links: [
         { label: 'What We Do', href: '#grow-business' },
         { label: 'AI Services', href: '#ai-services' },
-        { label: 'Book a Consultation', href: '#cta' },
+        { label: 'Book a Consultation', href: WHATSAPP_BOOKING_URL },
       ],
     },
   ],

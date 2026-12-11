@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { SITE_DATA } from '../config/siteData';
 import './Footer.css';
 
 const footerGroups = [
@@ -51,6 +52,9 @@ const footerGroups = [
           'What We Do',
           'AI Services',
           'Book a Consultation',
+          'Instagram',
+          'LinkedIn',
+          SITE_DATA.contact.email,
         ],
       },
     ],
@@ -73,7 +77,10 @@ const footerLinks = {
   'Start a Project': '#support-accordion',
   'What We Do': '#grow-business',
   'AI Services': '#ai-services',
-  'Book a Consultation': '#cta',
+  'Book a Consultation': SITE_DATA.contact.whatsapp,
+  Instagram: SITE_DATA.contact.social.instagram,
+  LinkedIn: SITE_DATA.contact.social.linkedin,
+  [SITE_DATA.contact.email]: `mailto:${SITE_DATA.contact.email}`,
 };
 
 export default function Footer() {
@@ -129,16 +136,22 @@ export default function Footer() {
                   )}
 
                   <ul>
-                    {group.links.map((label) => (
-                      <li key={label}>
-                        <a
-                          href={footerLinks[label] || '#footer'}
-                          className="reference-footer-link"
-                        >
-                          {label}
-                        </a>
-                      </li>
-                    ))}
+                    {group.links.map((label) => {
+                      const href = footerLinks[label] || '#footer';
+                      const isExternal = href.startsWith('https://');
+                      return (
+                        <li key={label}>
+                          <a
+                            href={href}
+                            className="reference-footer-link"
+                            target={isExternal ? '_blank' : undefined}
+                            rel={isExternal ? 'noopener noreferrer' : undefined}
+                          >
+                            {label}
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                 </div>

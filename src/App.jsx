@@ -12,6 +12,7 @@ import MadeWithSection from './components/MadeWithSection';
 import HowToBuildSection from './components/HowToBuildSection';
 import FinalCtaSection from './components/FinalCtaSection';
 import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
         <FinalCtaSection />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

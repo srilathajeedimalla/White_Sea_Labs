@@ -90,7 +90,13 @@ export default function Header() {
           <a href="#how-to-build-accordion" className="login-link" onClick={() => setActiveMenu(null)}>
             OUR APPROACH
           </a>
-          <a href="#cta" className="header-cta-btn" onClick={() => setActiveMenu(null)}>
+          <a
+            href={SITE_DATA.contact.whatsapp}
+            className="header-cta-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setActiveMenu(null)}
+          >
             BOOK A CONSULTATION
           </a>
 
@@ -116,33 +122,43 @@ export default function Header() {
                 <div key={col.heading} className="mega-col">
                   <div className="mega-col-heading">{col.heading}</div>
                   <ul className="mega-col-list">
-                    {col.links.map((link) => (
-                      <li key={link.label}>
-                        <a
-                          href={link.href}
-                          className="mega-link"
-                          onClick={() => setActiveMenu(null)}
-                        >
-                          {link.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  {col.subSection && (
-                    <div className="mega-sub-section">
-                      <div className="mega-col-heading">{col.subSection.heading}</div>
-                      <ul className="mega-col-list">
-                        {col.subSection.links.map((link) => (
+                    {col.links.map((link) => {
+                      const isExternal = link.href.startsWith('https://');
+                        return (
                           <li key={link.label}>
                             <a
                               href={link.href}
                               className="mega-link"
+                              target={isExternal ? '_blank' : undefined}
+                              rel={isExternal ? 'noopener noreferrer' : undefined}
                               onClick={() => setActiveMenu(null)}
                             >
                               {link.label}
                             </a>
                           </li>
-                        ))}
+                        );
+                      })}
+                  </ul>
+                  {col.subSection && (
+                    <div className="mega-sub-section">
+                      <div className="mega-col-heading">{col.subSection.heading}</div>
+                      <ul className="mega-col-list">
+                        {col.subSection.links.map((link) => {
+                          const isExternal = link.href.startsWith('https://');
+                          return (
+                            <li key={link.label}>
+                              <a
+                                href={link.href}
+                                className="mega-link"
+                                target={isExternal ? '_blank' : undefined}
+                                rel={isExternal ? 'noopener noreferrer' : undefined}
+                                onClick={() => setActiveMenu(null)}
+                              >
+                                {link.label}
+                              </a>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
@@ -201,7 +217,13 @@ export default function Header() {
             <a href="#how-to-build-accordion" className="mobile-cart" onClick={() => setMobileOpen(false)}>
               OUR APPROACH
             </a>
-            <a href="#cta" className="btn-primary mobile-cta" onClick={() => setMobileOpen(false)}>
+            <a
+              href={SITE_DATA.contact.whatsapp}
+              className="btn-primary mobile-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+            >
               BOOK A CONSULTATION
             </a>
           </div>

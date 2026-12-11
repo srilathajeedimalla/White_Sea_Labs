@@ -31,17 +31,34 @@
 }
 
 .platform-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
   gap: 18px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.platform-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.platform-grid:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 .feature-card {
   position: relative;
+  flex: 0 0 calc((100% - 54px) / 4);
+  min-width: 0;
   border-radius: 10px;
   overflow: hidden;
   aspect-ratio: 3 / 4;
   background-color: #171717;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .feature-bg-img {
@@ -129,8 +146,8 @@
 }
 
 @media (max-width: 1080px) {
-  .platform-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .feature-card {
+    flex-basis: calc((100% - 18px) / 2);
   }
 }
 
@@ -146,11 +163,8 @@
 }
 
 @media (max-width: 560px) {
-  .platform-grid {
-    grid-template-columns: 1fr;
-  }
-
   .feature-card {
+    flex-basis: 100%;
     aspect-ratio: 4 / 3;
   }
 }
@@ -159,5 +173,11 @@
   .platform-arrow-btn {
     width: 44px;
     height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-bg-img {
+    transition: none;
   }
 }

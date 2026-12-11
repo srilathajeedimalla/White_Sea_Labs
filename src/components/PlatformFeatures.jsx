@@ -1,49 +1,52 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { MEDIA } from '../config/media';
 import { useInView } from '../hooks/useInView';
 import './PlatformFeatures.css';
 
 export default function PlatformFeatures() {
   const items = MEDIA.features;
-  const total = items.length;
-  const [startIndex, setStartIndex] = useState(0);
   const [ref, isVisible] = useInView();
-  const touchStartX = useRef(null);
+  const trackRef = useRef(null);
 
-  const goNext = useCallback(() => {
-    setStartIndex((prev) => (prev + 1) % total);
-  }, [total]);
+  const scrollByCard = useCallback((direction) => {
+    const track = trackRef.current;
+    const firstCard = track?.querySelector('.feature-card');
+    if (!track || !firstCard) return;
 
-  const goPrev = useCallback(() => {
-    setStartIndex((prev) => (prev - 1 + total) % total);
-  }, [total]);
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll <= 0) return;
 
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
+    const currentScroll = track.scrollLeft;
+    const edgeThreshold = step / 2;
+    const targetScroll = direction > 0
+      ? currentScroll >= maxScroll - edgeThreshold
+        ? 0
+        : Math.min(currentScroll + step, maxScroll)
+      : currentScroll <= edgeThreshold
+        ? maxScroll
+        : Math.max(currentScroll - step, 0);
 
-  const handleTouchEnd = (e) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) goNext();
-      else goPrev();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({
+      left: targetScroll,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+  }, []);
+
+  const handleKeyDown = useCallback((event) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      scrollByCard(event.key === 'ArrowRight' ? 1 : -1);
     }
-    touchStartX.current = null;
-  };
-
-  const visibleCards = Array.from({ length: 4 }, (_, offset) => {
-    const idx = (startIndex + offset) % total;
-    return { ...items[idx], _key: `${items[idx].id}-${idx}` };
-  });
+  }, [scrollByCard]);
 
   return (
     <section
       id="platform-features"
       ref={ref}
       className="platform-section"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
     >
       <div className="container">
         <div className={`platform-header reveal ${isVisible ? 'is-visible' : ''}`}>
@@ -54,9 +57,18 @@ export default function PlatformFeatures() {
           </p>
         </div>
 
-        <div className="platform-grid">
-          {visibleCards.map((feat) => (
-            <article key={feat._key} className="feature-card">
+        <div
+          id="platform-carousel"
+          ref={trackRef}
+          className="platform-grid"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Build approach examples"
+          tabIndex={0}
+          onKeyDown={handleKeyDown}
+        >
+          {items.map((feat) => (
+            <article key={feat.id} className="feature-card">
               {feat.mediaType === 'video' ? (
                 <video
                   className="feature-bg-img"
@@ -68,7 +80,13 @@ export default function PlatformFeatures() {
                   playsInline
                 />
               ) : (
-                <img src={feat.src} alt={feat.title} className="feature-bg-img" />
+                <img
+                  src={feat.src}
+                  alt={feat.title}
+                  className="feature-bg-img"
+                  loading="lazy"
+                  decoding="async"
+                />
               )}
               <div className="feature-overlay" />
               <div className="feature-text">
@@ -87,8 +105,9 @@ export default function PlatformFeatures() {
           <button
             type="button"
             className="platform-arrow-btn"
-            onClick={goPrev}
+            onClick={() => scrollByCard(-1)}
             aria-label="Previous featured images"
+            aria-controls="platform-carousel"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -97,8 +116,9 @@ export default function PlatformFeatures() {
           <button
             type="button"
             className="platform-arrow-btn"
-            onClick={goNext}
+            onClick={() => scrollByCard(1)}
             aria-label="Next featured images"
+            aria-controls="platform-carousel"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
