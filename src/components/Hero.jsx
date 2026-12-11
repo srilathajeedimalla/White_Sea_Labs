@@ -26,7 +26,6 @@ export default function Hero() {
             <video
               className="hero-video"
               src={video.src}
-              poster={video.poster}
               autoPlay
               muted
               loop

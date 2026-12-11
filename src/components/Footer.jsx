@@ -192,28 +192,11 @@ export default function Footer() {
         <div className="reference-footer-brand">
 
           <a href="#hero" className="reference-footer-logo">
-            <svg
-              viewBox="0 0 48 48"
-              width="38"
-              height="38"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M15 9L5 19L15 29L25 19L35 9"
-                stroke="white"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M33 39L43 29L33 19L23 29L13 39"
-                stroke="white"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <img
+              className="reference-footer-logo-image"
+              src="/assets/images/brand/white-sea-labs-mark.png"
+              alt=""
+            />
 
             <span>WHITE SEA LABS</span>
           </a>
@@ -294,7 +277,11 @@ export default function Footer() {
       <div className="reference-footer-bottom">
 
         <div className="reference-footer-accreditation">
-          <span className="footer-globe-icon">◎</span>
+          <img
+            className="footer-accreditation-logo"
+            src="/assets/images/brand/white-sea-labs-mark.png"
+            alt=""
+          />
           <p>
             WHITE SEA LABS
             <br />

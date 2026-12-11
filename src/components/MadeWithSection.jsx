@@ -8,7 +8,10 @@ export default function MadeWithSection() {
     ...MEDIA.gallery,
     ...MEDIA.gallery,
     ...MEDIA.gallery,
-  ];
+  ].map((item, index) => ({
+    ...item,
+    src: MEDIA.madeWithGallery[index],
+  }));
 
   return (
     <section id="showcase" className="madewith-section">

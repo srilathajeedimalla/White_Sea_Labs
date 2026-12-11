@@ -11,32 +11,27 @@ export const MEDIA = {
       {
         id: 'hero-01',
         src: '/assets/videos/hero/hero-video-01.mp4',
-        poster: '/assets/images/hero/hero-placeholder-1.jpg',
-        label: 'Editorial Studio',
+        label: 'Web Application Development',
       },
       {
         id: 'hero-02',
         src: '/assets/videos/hero/hero-video-02.mp4',
-        poster: '/assets/images/hero/hero-placeholder-2.jpg',
-        label: 'Modern Commerce',
+        label: 'Mobile App Development',
       },
       {
         id: 'hero-03',
         src: '/assets/videos/hero/hero-video-03.mp4',
-        poster: '/assets/images/hero/hero-placeholder-1.jpg',
-        label: 'Creative Portfolio',
+        label: 'AI Agents',
       },
       {
         id: 'hero-04',
         src: '/assets/videos/hero/hero-video-04.mp4',
-        poster: '/assets/images/hero/hero-placeholder-2.jpg',
-        label: 'Digital Brand',
+        label: 'AI Automations',
       },
       {
         id: 'hero-05',
-        src: '/assets/videos/hero/creative-desktop.webm',
-        poster: '/assets/images/hero/hero-placeholder-1.jpg',
-        label: 'Creative Desktop',
+        src: '/assets/videos/hero/hero-video-05.mp4',
+        label: 'SEO & AEO Analytics',
       },
     ],
     rotationIntervalMs: 7000,
@@ -83,6 +78,24 @@ export const MEDIA = {
       category: 'Agency',
       accent: '#DDD5C7',
     },
+  ],
+
+  madeWithGallery: [
+    '/assets/images/made-with/made-01.jpg',
+    '/assets/images/made-with/made-02.jpg',
+    '/assets/images/made-with/made-03.jpg',
+    '/assets/images/made-with/made-04.jpg',
+    '/assets/images/made-with/made-05.jpg',
+    '/assets/images/made-with/made-06.jpg',
+    '/assets/images/made-with/made-07.jpg',
+    '/assets/images/made-with/made-08.jpg',
+    '/assets/images/made-with/made-09.jpg',
+    '/assets/images/made-with/made-10.jpg',
+    '/assets/images/made-with/made-11.jpg',
+    '/assets/images/made-with/made-12.jpg',
+    '/assets/images/made-with/made-13.jpg',
+    '/assets/images/made-with/made-14.jpg',
+    '/assets/images/made-with/made-15.jpg',
   ],
 
   businessCategories: [
@@ -165,7 +178,7 @@ export const MEDIA = {
       description: 'Your AI creative partner to generate designs, images, and content tailored just for you.',
       mediaType: 'video',
       videoSrc: '/assets/videos/features/01-floating-digital-product-motion.mp4',
-      src: '/assets/images/features/feature-03.jpg',
+      src: '/assets/images/features/feature-02.jpg',
     },
     {
       id: 'business-email',
@@ -220,10 +233,10 @@ export const MEDIA = {
   aiBuilder: {
     previewSrc: '/assets/images/ai/ai-preview-01.jpg',
     previewAlt: 'AI Website Builder generated layout preview',
-    leftVideoSrc: '/assets/videos/ai/02-ai-prompt-typing.webm',
-    leftPosterSrc: '/assets/images/ai/ai-preview-01.jpg',
-    rightVideoSrc: '/assets/videos/ai/03-website-template-montage.webm',
-    rightPosterSrc: '/assets/images/gallery/gallery-01.jpg',
+    leftVideoSrc: '/assets/videos/ai/02-ai-prompt-typing.mp4',
+    leftPosterSrc: '/assets/images/ai/ai-intro-01.jpg',
+    rightVideoSrc: '/assets/videos/ai/03-website-template-montage.mp4',
+    rightPosterSrc: '/assets/images/ai/ai-intro-02.jpg',
   },
 
   trustedBusinesses: [
@@ -306,6 +319,6 @@ export const MEDIA = {
 
   tutorial: {
     videoSrc: '/assets/videos/tutorials/tutorial-placeholder.mp4',
-    posterSrc: '/assets/images/hero/hero-placeholder-2.jpg',
+    posterSrc: '/assets/images/tutorial/tutorial-poster.jpg',
   },
 };
