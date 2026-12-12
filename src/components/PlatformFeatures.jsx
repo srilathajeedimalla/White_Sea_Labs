@@ -1,13 +1,26 @@
-import React, { useCallback, useLayoutEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { MEDIA } from '../config/media';
 import { useInView } from '../hooks/useInView';
 import './PlatformFeatures.css';
+
+function getCardStep(track) {
+  const cards = track?.querySelectorAll('.feature-card');
+  if (!cards?.length) return 0;
+
+  if (cards.length === 1) {
+    return cards[0].getBoundingClientRect().width;
+  }
+
+  return cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+}
 
 export default function PlatformFeatures() {
   const items = MEDIA.features;
   const cloneCount = Math.min(items.length, 5);
   const [ref, isVisible] = useInView();
   const trackRef = useRef(null);
+  const hasInteractedRef = useRef(false);
+  const loopCheckTimerRef = useRef(null);
   const carouselCards = [
     ...items.slice(-cloneCount).map((feature) => ({
       feature,
@@ -28,43 +41,64 @@ export default function PlatformFeatures() {
 
   useLayoutEffect(() => {
     const track = trackRef.current;
-    const firstCard = track?.querySelector('.feature-card');
-    if (!track || !firstCard) return;
+    if (!track) return;
 
-    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    track.scrollLeft = (firstCard.getBoundingClientRect().width + gap) * cloneCount;
+    track.scrollLeft = getCardStep(track) * cloneCount;
   }, [cloneCount]);
 
   const scrollByCard = useCallback((direction) => {
     const track = trackRef.current;
-    const firstCard = track?.querySelector('.feature-card');
-    if (!track || !firstCard) return;
+    if (!track) return;
 
-    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    const step = firstCard.getBoundingClientRect().width + gap;
+    hasInteractedRef.current = true;
+    const step = getCardStep(track);
+    if (!step) return;
+
+    const currentCardIndex = Math.round(track.scrollLeft / step);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     track.scrollTo({
-      left: track.scrollLeft + (step * direction),
+      left: (currentCardIndex + direction) * step,
       behavior: reducedMotion ? 'auto' : 'smooth',
     });
   }, []);
 
   const handleLoopScroll = useCallback(() => {
     const track = trackRef.current;
-    const firstCard = track?.querySelector('.feature-card');
-    if (!track || !firstCard) return;
+    if (!track || !hasInteractedRef.current) return;
 
-    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    const step = firstCard.getBoundingClientRect().width + gap;
+    const step = getCardStep(track);
+    if (!step) return;
+
     const loopStart = step * cloneCount;
     const loopEnd = loopStart + (step * items.length);
 
-    if (track.scrollLeft < loopStart) {
+    if (track.scrollLeft < loopStart - 1) {
       track.scrollLeft += step * items.length;
-    } else if (track.scrollLeft >= loopEnd) {
+    } else if (track.scrollLeft >= loopEnd - 1) {
       track.scrollLeft -= step * items.length;
     }
   }, [cloneCount, items.length]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+
+    track.addEventListener('scrollend', handleLoopScroll);
+    return () => {
+      track.removeEventListener('scrollend', handleLoopScroll);
+      if (loopCheckTimerRef.current !== null) {
+        window.clearTimeout(loopCheckTimerRef.current);
+      }
+    };
+  }, [handleLoopScroll]);
+
+  const scheduleLoopCheck = useCallback(() => {
+    if (loopCheckTimerRef.current !== null) {
+      window.clearTimeout(loopCheckTimerRef.current);
+    }
+
+    loopCheckTimerRef.current = window.setTimeout(handleLoopScroll, 150);
+  }, [handleLoopScroll]);
 
   const handleKeyDown = useCallback((event) => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -97,7 +131,16 @@ export default function PlatformFeatures() {
           aria-label="Build approach examples"
           tabIndex={0}
           onKeyDown={handleKeyDown}
-          onScroll={handleLoopScroll}
+          onPointerDown={() => {
+            hasInteractedRef.current = true;
+          }}
+          onWheel={() => {
+            hasInteractedRef.current = true;
+          }}
+          onTouchStart={() => {
+            hasInteractedRef.current = true;
+          }}
+          onScroll={scheduleLoopCheck}
         >
           {carouselCards.map(({ feature: feat, key, isClone }) => (
             <article
