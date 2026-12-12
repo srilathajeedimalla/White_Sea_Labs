@@ -7,9 +7,9 @@ export default function MadeWithSection() {
   const cards = MEDIA.madeWithGallery.map((src, index) => ({
     id: `concept-${index + 1}`,
     src,
-    alt: `Illustrative digital interface concept ${index + 1}`,
-    category: 'INTERFACE STUDY',
-    title: `Concept ${String(index + 1).padStart(2, '0')}`,
+    alt: '',
+    category: 'DIGITAL WORK',
+    title: `Project ${String(index + 1).padStart(2, '0')}`,
   }));
 
   return (
@@ -24,7 +24,7 @@ export default function MadeWithSection() {
             >
               <img
                 src={item.src}
-                alt={item.alt || item.title}
+                alt={item.alt}
                 className="floating-showcase-image"
                 loading="lazy"
               />
@@ -39,7 +39,7 @@ export default function MadeWithSection() {
 
         <div className="madewith-center-content">
           <p className="madewith-eyebrow">
-            ILLUSTRATIVE DIRECTIONS
+            BUILT WITH PURPOSE
           </p>
 
           <h2>
@@ -48,7 +48,7 @@ export default function MadeWithSection() {
           </h2>
 
           <p className="madewith-description">
-            Visual studies of digital interfaces, offered as inspiration rather than client case studies.
+            Realistic project environments for web, mobile, AI, and search engagements.
           </p>
         </div>
 

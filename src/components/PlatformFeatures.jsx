@@ -1,12 +1,39 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useLayoutEffect, useRef } from 'react';
 import { MEDIA } from '../config/media';
 import { useInView } from '../hooks/useInView';
 import './PlatformFeatures.css';
 
 export default function PlatformFeatures() {
   const items = MEDIA.features;
+  const cloneCount = Math.min(items.length, 5);
   const [ref, isVisible] = useInView();
   const trackRef = useRef(null);
+  const carouselCards = [
+    ...items.slice(-cloneCount).map((feature) => ({
+      feature,
+      key: `clone-before-${feature.id}`,
+      isClone: true,
+    })),
+    ...items.map((feature) => ({
+      feature,
+      key: feature.id,
+      isClone: false,
+    })),
+    ...items.slice(0, cloneCount).map((feature) => ({
+      feature,
+      key: `clone-after-${feature.id}`,
+      isClone: true,
+    })),
+  ];
+
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    const firstCard = track?.querySelector('.feature-card');
+    if (!track || !firstCard) return;
+
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    track.scrollLeft = (firstCard.getBoundingClientRect().width + gap) * cloneCount;
+  }, [cloneCount]);
 
   const scrollByCard = useCallback((direction) => {
     const track = trackRef.current;
@@ -15,25 +42,29 @@ export default function PlatformFeatures() {
 
     const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
     const step = firstCard.getBoundingClientRect().width + gap;
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    if (maxScroll <= 0) return;
-
-    const currentScroll = track.scrollLeft;
-    const edgeThreshold = step / 2;
-    const targetScroll = direction > 0
-      ? currentScroll >= maxScroll - edgeThreshold
-        ? 0
-        : Math.min(currentScroll + step, maxScroll)
-      : currentScroll <= edgeThreshold
-        ? maxScroll
-        : Math.max(currentScroll - step, 0);
-
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     track.scrollTo({
-      left: targetScroll,
+      left: track.scrollLeft + (step * direction),
       behavior: reducedMotion ? 'auto' : 'smooth',
     });
   }, []);
+
+  const handleLoopScroll = useCallback(() => {
+    const track = trackRef.current;
+    const firstCard = track?.querySelector('.feature-card');
+    if (!track || !firstCard) return;
+
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    const loopStart = step * cloneCount;
+    const loopEnd = loopStart + (step * items.length);
+
+    if (track.scrollLeft < loopStart) {
+      track.scrollLeft += step * items.length;
+    } else if (track.scrollLeft >= loopEnd) {
+      track.scrollLeft -= step * items.length;
+    }
+  }, [cloneCount, items.length]);
 
   const handleKeyDown = useCallback((event) => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -66,10 +97,15 @@ export default function PlatformFeatures() {
           aria-label="Build approach examples"
           tabIndex={0}
           onKeyDown={handleKeyDown}
+          onScroll={handleLoopScroll}
         >
-          {items.map((feat) => (
-            <article key={feat.id} className="feature-card">
-              {feat.mediaType === 'video' ? (
+          {carouselCards.map(({ feature: feat, key, isClone }) => (
+            <article
+              key={key}
+              className="feature-card"
+              aria-hidden={isClone || undefined}
+            >
+              {feat.mediaType === 'video' && !isClone ? (
                 <video
                   className="feature-bg-img"
                   src={feat.videoSrc}
@@ -82,7 +118,7 @@ export default function PlatformFeatures() {
               ) : (
                 <img
                   src={feat.src}
-                  alt={feat.title}
+                  alt={isClone ? '' : feat.alt}
                   className="feature-bg-img"
                   loading="lazy"
                   decoding="async"

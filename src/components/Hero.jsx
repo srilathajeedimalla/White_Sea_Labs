@@ -39,6 +39,7 @@ export default function Hero() {
               }}
               className="hero-video"
               src={video.src}
+              poster={video.poster}
               autoPlay={idx === activeIndex}
               muted
               loop
